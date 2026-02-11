@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "B站笔记导出助手 (全能版)",
+  "version": "2.0",
+  "description": "支持视频页侧边栏及个人空间笔记列表导出",
+  "permissions": [
+    "storage", 
+    "activeTab", 
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.bilibili.com/*",
+        "*://space.bilibili.com/*"
+      ],
+      "css": ["style.css"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_title": "Bilibili Note Exporter"
+  }
+}

@@ -1,0 +1,141 @@
+/* --- 基础隔离 --- */
+#bne-root-container * {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* --- 悬浮球 (修复图标和位置) --- */
+#bne-float-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 100px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #00aeec, #fb7299);
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  z-index: 2147483647; /* 保证最顶层 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+#bne-float-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: white;
+}
+
+#bne-float-btn:hover {
+  transform: scale(1.1);
+}
+
+/* --- 主面板 (修复深色模式冲突) --- */
+#bne-panel {
+  position: fixed;
+  right: 80px;
+  bottom: 100px;
+  width: 320px;
+  background: rgba(255, 255, 255, 0.95); /* 提高不透明度 */
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  z-index: 2147483647;
+  display: none;
+  padding: 16px;
+  border: 1px solid rgba(0,0,0,0.1);
+  color: #333 !important; /* 强制黑色文字 */
+  text-align: left;
+}
+
+/* --- 内部元素样式 --- */
+.bne-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.bne-title {
+  font-weight: bold;
+  font-size: 16px;
+  color: #333 !important;
+}
+
+#bne-close {
+  cursor: pointer;
+  font-size: 18px;
+  color: #999;
+  padding: 5px;
+}
+
+.bne-label {
+  display: block;
+  font-size: 12px;
+  color: #666 !important;
+  margin-bottom: 6px;
+  margin-top: 12px;
+}
+
+.bne-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff !important;
+  color: #333 !important;
+  font-size: 14px;
+  outline: none;
+}
+
+.bne-input:focus {
+  border-color: #00aeec;
+}
+
+/* --- 按钮样式 --- */
+.bne-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.bne-btn-export {
+  background: #00aeec;
+  color: white !important;
+}
+
+.bne-btn-select {
+  background: #f1f2f3;
+  color: #333 !important;
+  border: 1px solid #ddd;
+}
+
+.bne-btn:hover {
+  opacity: 0.9;
+}
+
+/* --- 选取模式的高亮样式 --- */
+.bne-highlight-hover {
+  outline: 2px dashed #fb7299 !important;
+  background-color: rgba(251, 114, 153, 0.1) !important;
+  cursor: crosshair !important;
+}
+
+.bne-selected-target {
+  outline: 2px solid #00aeec !important;
+  background-color: rgba(0, 174, 236, 0.1) !important;
+}
